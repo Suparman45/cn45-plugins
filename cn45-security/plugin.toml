@@ -1,6 +1,6 @@
 id          = "suparman45/cn45-security"
 name        = "CN45 Security"
-version     = "1.0"
+version     = "1.0.0"
 plugin_api  = 43
 author      = "suparman45"
 license     = "GPL-3.0-only"
