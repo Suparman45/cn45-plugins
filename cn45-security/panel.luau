@@ -89,7 +89,7 @@ end
 local function run(id)
   if running then return end
   if not noctalia.fileExists(HELPER) then
-    status, kind = "Helper not installed, run install.sh", "error"
+    status, kind = "Helper not installed", "error"
     render()
     return
   end

@@ -2,50 +2,17 @@
 
 Needs Noctalia >= 5.4.0 (plugin API 43).
 
-## Install
+Arch/CachyOS hardening, scanning and maintenance from a Noctalia panel (pkexec).
 
-1. Add this repository as a plugin source in **Settings → Plugins → Add source**,
-   or from a terminal:
+## Features
 
-       noctalia msg plugins source add cn45-plugins git https://github.com/Suparman45/cn45-plugins
-
-2. Install the root helper and polkit action once, as a normal user:
-
-       git clone https://github.com/Suparman45/cn45-plugins.git
-       cd cn45-plugins/cn45-security
-       chmod +x ./install.sh
-       ./install.sh
-
-   To copy the plugin into `~/.local/share/noctalia/plugins` for a manual
-   install instead, run `./install.sh --local`. A local copy overrides source
-   installs of the same id.
-
-3. Enable the Noctalia polkit agent in `~/.config/noctalia/config.toml`
-   (if `[shell]` already exists, just add the line):
-
-       [shell]
-       polkit_agent = true
-
-   Remove other agents (hyprpolkitagent, polkit-gnome, polkit-kde) from autostart,
-   then restart Noctalia or log out and back in.
-
-4. Enable the plugin in **Settings → Plugins**, or:
-
-       noctalia msg plugins enable suparman45/cn45-security
-
-   When upgrading, disable then enable it again if the manifest changed:
-
-       noctalia msg plugins disable suparman45/cn45-security
-       noctalia msg plugins enable suparman45/cn45-security
-
-5. Add the "CN45 Security" widget to the bar through the Add widget picker.
-
-## Upgrade
-
-Update the plugin source, then restart Noctalia or disable/enable the plugin if
-needed:
-
-    noctalia msg plugins update cn45-plugins
+- **Hardening** profiles: Gaming (keeps Steam ports) and Ultra (strictest).
+- **Scan**: Quick (rkhunter + ClamAV), Full (AIDE + quarantine), AIDE file
+  integrity, Audit (Lynis report), and AUR scan (`aurmc`, no root).
+- **Maintenance**: Optimize (cache, orphans, logs), Fix DB Lock (`db.lck`),
+  and Install Tools (security packages).
+- Live command output with completion notifications; closing the panel does not
+  stop a running task.
 
 ## Open / close
 The panel takes keyboard focus as soon as it opens. Close it with any of:
@@ -76,11 +43,8 @@ in Settings > Plugins (gear icon).
 
 ## Uninstall
 
-    noctalia msg plugins disable suparman45/cn45-security
-    rm -rf ~/.local/share/noctalia/plugins/cn45-security
-    sudo rm -r /usr/lib/cn45 /usr/share/polkit-1/actions/org.cn45.security.policy
-
-Uninstalling does not revert hardening (sysctl, ufw, ssh, audit).
+Remove the plugin from **Settings → Plugins**. Uninstalling does not revert
+hardening (sysctl, ufw, ssh, audit).
 
 ## Notes
 - Do not restart Noctalia while a task is running.

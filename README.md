@@ -1,35 +1,14 @@
 # CN45 Plugins
 
-Plugin source for [Noctalia](https://noctalia.dev) v5.
+Plugin source for [Noctalia](https://noctalia.dev) v5, available in the
+Noctalia plugin menu under the source `cn45-plugins`
+(`https://github.com/Suparman45/cn45-plugins`).
 
 ## Plugins
 
 | Plugin | ID | Description |
 | --- | --- | --- |
 | [cn45-security](cn45-security/) | `suparman45/cn45-security` | Arch/CachyOS hardening, scanning and maintenance from a Noctalia panel (pkexec). |
-
-## Install from Noctalia
-
-1. In Noctalia open **Settings → Plugins → Add source** and add this git repository:
-
-   ```sh
-   noctalia msg plugins source add cn45-plugins git https://github.com/Suparman45/cn45-plugins
-   ```
-
-2. Update the source (also happens automatically):
-
-   ```sh
-   noctalia msg plugins update cn45-plugins
-   ```
-
-3. Toggle the plugin on in **Settings → Plugins**, or:
-
-   ```sh
-   noctalia msg plugins enable suparman45/cn45-security
-   ```
-
-4. Some plugins ship root-owned helper files. Run their `install.sh` once as a
-   normal user; see the plugin's README for details.
 
 ## Layout
 
